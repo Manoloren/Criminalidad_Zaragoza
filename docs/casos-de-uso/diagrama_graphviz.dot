@@ -1,0 +1,38 @@
+digraph G {
+ rankdir=LR; compound=true; splines=true; nodesep=0.28; ranksep=1.0; bgcolor="white";
+ fontname="Inter"; 
+ node [fontname="Inter", fontsize=10.5, color="#18181B", fontcolor="#18181B"];
+ edge [fontname="Inter", fontsize=9, color="#3F3F46", fontcolor="#3F3F46", arrowsize=0.8];
+ subgraph actors { rank=same;
+  ADM [shape=none, label="", image="actor.png", imagescale=true, width=0.5, height=0.85, fixedsize=true, xlabel=<<B>Administrador</B>>];
+  INV [shape=none, label="", image="actor.png", imagescale=true, width=0.5, height=0.85, fixedsize=true, xlabel=<<B>Usuario invitado</B>>];
+  REG [shape=none, label="", image="actor.png", imagescale=true, width=0.5, height=0.85, fixedsize=true, xlabel=<<B>Usuario registrado</B>>];
+ }
+ ADM -> INV [style=invis, weight=5]; INV -> REG [style=invis, weight=5];
+ node [shape=ellipse, style=filled, margin="0.12,0.06"];
+ subgraph cluster_adm { label=<<B>Administración</B>>; labeljust=l; style="filled,rounded"; fillcolor="#F4F4F5"; color="#71717A"; fontcolor="#3F3F46"; penwidth=1.5;
+  UC7 [label="CU-07 Moderar alertas y\nbloquear perfiles", fillcolor="#E4E4E7"];
+  UC8 [label="CU-08 Estadísticas, CSV y\ncarga de Datos Abiertos", fillcolor="#E4E4E7"];
+  UC9 [label="CU-09 Configurar categorías,\npesos y caducidades", fillcolor="#E4E4E7"];
+ }
+ subgraph cluster_con { label=<<B>Consulta y rutas</B>>; labeljust=l; style="filled,rounded"; fillcolor="#FFF7ED"; color="#C2410C"; fontcolor="#9A3412"; penwidth=1.5;
+  UC1 [label="CU-01 Consultar mapa, buscar\ndirección y ver alertas", fillcolor="#FFEDD5"];
+  UC2 [label="CU-02 Comparar ruta rápida\ny ruta segura", fillcolor="#FFEDD5"];
+  UC10 [label="CU-10 Sugerir transporte\nen trayecto nocturno", fillcolor="#FFEDD5"];
+  UC3 [label="CU-03 Iniciar sesión y\ngestionar cuenta", fillcolor="#FFEDD5"];
+ }
+ subgraph cluster_par { label=<<B>Participación ciudadana</B>>; labeljust=l; style="filled,rounded"; fillcolor="#FDF2F4"; color="#C8001F"; fontcolor="#C8001F"; penwidth=1.5;
+  UC4 [label="CU-04 Emitir alerta\nen 2 toques", fillcolor="#FDE6EA"];
+  UC11 [label="CU-11 Añadir descripción\no foto opcional", fillcolor="#FDE6EA"];
+  UC5 [label="CU-05 Validar alerta\ncercana (P2P)", fillcolor="#FDE6EA"];
+  UC12 [label="CU-12 Actualizar\nTrust-Score", fillcolor="#FDE6EA"];
+  UC6 [label="CU-06 Consultar perfil\ne historial", fillcolor="#FDE6EA"];
+ }
+ ADM -> UC7; ADM -> UC8; ADM -> UC9;
+ INV -> UC1; INV -> UC2; INV -> UC3;
+ REG -> UC4; REG -> UC5; REG -> UC6;
+ REG -> INV [arrowhead=empty, constraint=false, label="  hereda", style=solid];
+ UC10 -> UC2 [style=dashed, label="«extend»"];
+ UC11 -> UC4 [style=dashed, label="«extend»"];
+ UC5 -> UC12 [style=dashed, label="«include»"];
+}

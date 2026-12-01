@@ -1,0 +1,46 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Inter
+skinparam usecase {
+  BorderColor #18181B
+  BackgroundColor #FFFFFF
+}
+actor "Administrador" as ADM
+actor "Usuario invitado" as INV
+actor "Usuario registrado" as REG
+ADM -[hidden]right- INV
+INV <|-right- REG
+
+package "Administración" #F4F4F5;line:#71717A {
+  usecase "CU-07 Moderar alertas y\nbloquear perfiles" as UC7
+  usecase "CU-08 Estadísticas, CSV y\ncarga de Datos Abiertos" as UC8
+  usecase "CU-09 Configurar categorías,\npesos y caducidades" as UC9
+}
+package "Consulta y rutas" #FFF7ED;line:#C2410C {
+  usecase "CU-01 Consultar mapa, buscar\ndirección y ver alertas" as UC1
+  usecase "CU-02 Comparar ruta rápida\ny ruta segura" as UC2
+  usecase "CU-10 Sugerir transporte\nen trayecto nocturno" as UC10
+  usecase "CU-03 Iniciar sesión y\ngestionar cuenta" as UC3
+}
+package "Participación ciudadana" #FDF2F4;line:#C8001F {
+  usecase "CU-04 Emitir alerta\nen 2 toques" as UC4
+  usecase "CU-11 Añadir descripción\no foto opcional" as UC11
+  usecase "CU-05 Validar alerta\ncercana (P2P)" as UC5
+  usecase "CU-12 Actualizar\nTrust-Score" as UC12
+  usecase "CU-06 Consultar perfil\ne historial" as UC6
+}
+ADM --> UC7
+ADM --> UC8
+ADM --> UC9
+INV --> UC1
+INV --> UC2
+INV --> UC3
+REG --> UC4
+REG --> UC5
+REG --> UC6
+UC2 <.. UC10 : <<extend>>
+UC4 <.. UC11 : <<extend>>
+UC5 ..> UC12 : <<include>>
+@enduml
